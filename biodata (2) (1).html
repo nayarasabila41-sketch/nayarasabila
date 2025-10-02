@@ -1,0 +1,123 @@
+<html lang="id"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title _msttexthash="184366" _msthash="0">Biodata - Blok</title>
+  <style>
+    :root{--bg:#01040a;--card:#ffffff;--accent:#4f46e5;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); padding:32px; color:#111}
+    .container{max-width:900px;margin:0 auto}
+    .card{background:var(--card);border-radius:14px;box-shadow:0 6px 22px rgba(17,24,39,0.08);overflow:hidden;display:flex;gap:24px;padding:28px;align-items:center}
+    .avatar{flex:0 0 150px}
+    .avatar img{width:150px;height:150px;border-radius:12px;object-fit:cover;border:4px solid rgba(79,70,229,0.06)}
+    .info{flex:1}
+    h1{margin:0;font-size:1.5rem}
+    .role{color:var(--muted);margin-top:4px}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+    .meta .item{background:#f8fafc;padding:8px 12px;border-radius:999px;font-size:0.9rem;color:var(--muted)}
+    .section{margin-top:10px}
+    .section h3{margin:0 0 8px 0;font-size:1rem}
+    .details{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+    .details .row{background:#fbfdff;padding:10px;border-radius:10px}
+    .label{font-size:0.8rem;color:var(--muted);margin-bottom:6px;display:block}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{background:linear-gradient(90deg,#eef2ff,#f8fafc);padding:6px 10px;border-radius:999px;font-size:0.85rem}
+    .actions{display:flex;gap:10px;margin-top:16px}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(79,70,229,0.12)}
+    @media (max-width:720px){.card{flex-direction:column;align-items:flex-start}.avatar{width:100%}.avatar img{width:120px;height:120px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="biodata-card">
+      <div class="avatar">
+        <img src="nayara12.jpg" alt="Profil Foto" id="profile-photo" _mstalt="155402" _msthash="1">
+      </div>
+      <div class="info">
+        <h1 id="name" _msttexthash="172302" _msthash="2">nayara sabila</h1>
+        <div class="role" id="title" _msttexthash="266929" _msthash="3">pelajar/mahasiswa</div>
+
+        <div class="meta">
+          <div class="item" id="born" _msttexthash="374192" _msthash="4">06 juni 2005</div>
+          <div class="item" id="city" _msttexthash="191217" _msthash="5">Bogor</div>
+          <div class="item" id="email" _msttexthash="329745" _msthash="6">nayarasabila41@mail.com</div>
+        </div>
+
+        <div class="section">
+          <h3 _msttexthash="199667" _msthash="7">Detail Kontak</h3>
+          <div class="details">
+            <div class="row">
+              <span class="label" _msttexthash="95836" _msthash="8">Telepon</span>
+              <div id="phone" _msttexthash="128934" _msthash="9">082269363700</div>
+              
+            </div>
+            <div class="row">
+              <span class="label" _msttexthash="74633" _msthash="10">Alamat</span>
+              <div id="address" _msttexthash="522067" _msthash="11">acehbesar/bandaaceh</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 _msttexthash="175162" _msthash="12">Tentang Saya</h3>
+          <div id="about" _msttexthash="3955679" _msthash="13">saya seorang mahasiswa yang biasanya dipenuhi dengan berbagai aktivitas,saya bangun pagi untuk sarapan dan mempersiapkan diri untuk kuliah lalu saya juga mencatat beberapa materi yang disampaikan oleh dosen,saya happy menjalani hidup sebagai seorang mahasiswa.</div>
+        </div>
+
+        <div class="section">
+          <h3 _msttexthash="110435" _msthash="14">Keahlian</h3>
+          <div class="skills" id="skills">
+            <div class="skill" _msttexthash="34177" _msthash="15">HTML</div>
+            <div class="skill" _msttexthash="24440" _msthash="16">CSS</div>
+            <div class="skill" _msttexthash="154895" _msthash="17">JavaScript</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="downloadHTML()" _msttexthash="115219" _msthash="18">Unduh HTML</button>
+          <button class="btn ghost" onclick="printCard()" _msttexthash="58084" _msthash="19">Cetak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // contoh: fungsi untuk mengganti data (mudah diubah)
+    function setData(data){
+      document.getElementById('name').textContent = data.name || 'Nama Lengkap';
+      document.getElementById('title').textContent = data.title || 'Profesi / Jabatan';
+      document.getElementById('born').textContent = data.born ? ('Tanggal Lahir: ' + data.born) : 'Tanggal Lahir: 1 Jan 1990';
+      document.getElementById('city').textContent = data.city ? ('Kota: ' + data.city) : 'Kota: Jakarta';
+      document.getElementById('email').textContent = data.email || 'email@example.com';
+      document.getElementById('phone').textContent = data.phone || '+62 812 3456 7890';
+      document.getElementById('address').textContent = data.address || 'Jalan Contoh No. 12, Jakarta';
+      document.getElementById('about').textContent = data.about || 'Ringkasan singkat tentang diri: pengalaman, keahlian, dan tujuan karier singkat.';
+      if(data.skills && Array.isArray(data.skills)){
+        const skillsEl = document.getElementById('skills');
+        skillsEl.innerHTML = '';
+        data.skills.forEach(s=>{
+          const d = document.createElement('div');
+          d.className = 'skill';
+          d.textContent = s;
+          skillsEl.appendChild(d);
+        });
+      }
+      if(data.photo) document.getElementById('profile-photo').src = data.photo;
+    }
+
+    function downloadHTML(){
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'biodata.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function printCard(){
+      window.print();
+    }
+  </script>
+
+
+</body></html>
